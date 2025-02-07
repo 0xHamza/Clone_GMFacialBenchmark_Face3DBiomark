@@ -1,4 +1,7 @@
 # Geometric Morphometrics Benchmark for the Evaluation of Low-Cost 3D Facial Models
+```
+
+```
 
 <img src="Images/FiguraIntro.png" alt="Overview" width="50"/>
 
@@ -12,7 +15,7 @@
 
 ## Requriements
 
-The code has been tested in Windows 10 without a GPU (works but slow). It has been tested with the following Python dependencies:
+The evaluation code has been tested in Windows 10 without a GPU. It has been tested with the following Python dependencies:
 
 - python==3.10
 - pymeshlab
@@ -40,7 +43,7 @@ After aligning all 3D facial models, you can use the following script to extract
 
 2. **3D landmarking**
 
-Automatic registration of 3D anatomical facial coordinates is performed using the [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) method. The `Model` folder contains the trained landmarking model, which is designed to detect 21 landmarks using 25 views and the depth channel.
+Automatic registration of 3D anatomical facial coordinates is performed using the [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) method. The trained model, which is designed to detect 21 landmarks using 25 views and the depth channel, can be download from this [link]().
 
 <img src="Images/LandmarkDefinition.png" alt="Overview" width="50"/>
 
@@ -48,6 +51,17 @@ Note: It is essential that the models are properly scaled and oriented for the m
 
 3. **Geometry evaluation**
 
+The geometric evaluation of the benchmark is based on two metrics, the point-to-point distance and the surface deviation between the 3D meshes.
+
+For the calculation of the point-to-point distances, we can use the following script adapting the paths of the folders.
+
+```bash
+>> python point_point_distances.py
+```
+
+For the analysis of the surface deviation, we can use tools such as [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/)
+
+<img src="Images/SurfaceDeviation.png" alt="Overview" width="50"/>
 
 4. **Geometric Morphometrics evaluation**
 
