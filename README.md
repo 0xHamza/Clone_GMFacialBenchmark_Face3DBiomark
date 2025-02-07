@@ -1,29 +1,63 @@
-# README #
+# Geometric Morphometrics Benchmark for the Evaluation of Low-Cost 3D Facial Models
 
-This README would normally document whatever steps are necessary to get your application up and running.
+<img src="Images/FiguraIntro.png" alt="Overview" width="200"/>
 
-### What is this repository for? ###
+---
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+## Updates
 
-### How do I get set up? ###
+- 07-02-2025 : Initial commit
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+---
 
-### Contribution guidelines ###
+## Requriements
 
-* Writing tests
-* Code review
-* Other guidelines
+The code has been tested in Windows 10 without a GPU (works but slow). It has been tested with the following Python dependencies:
 
-### Who do I talk to? ###
+- python==3.10
+- pymeshlab
+- numpy
+- open3d
 
-* Repo owner or admin
-* Other community or team contact
+---
+
+
+## Benchmark
+
+1. **Face acquistion and reconstruction**
+
+This benchmark is designed for the comparison of 3D facial models. In the paper, high-quality reconstructions obtained via stereophotogrammetry were compared against low-cost reconstructions using structured light from mobile phones and 3D reconstruction methods from 2D images, such as [HRN](https://github.com/youngLBW/HRN), [3DDFA_V3](https://github.com/wang-zidu/3DDFA-V3), and [Era3D](https://github.com/pengHTYX/Era3D).
+
+Once the 3D facial models are acquired or reconstructed, it is crucial to orient, scale, and align all models. Tools like [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/) can be used for this purpose. As a reference for scale and orientation, you can use the landmarks available in the `Data` folder.
+
+<img src="Images/Alignment.png" alt="Overview" width="200"/>
+
+After aligning all 3D facial models, you can use the following script to extract cropped 3D facial models based on a sphere with a radius of **r = 100mm**, centered at the nose tip.
+
+```bash
+>> python face_extraction.py
+```
+
+2. **3D landmarking**
+
+Automatic registration of 3D anatomical facial coordinates is performed using the [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) method. The `Model` folder contains the trained landmarking model, which is designed to detect 21 landmarks using 25 views and the depth channel.
+
+<img src="Images/LandmarkDefinition.png" alt="Overview" width="200"/>
+
+Note: It is essential that the models are properly scaled and oriented for the method to function correctly. The path to the model must be included in the `config.json` file.
+
+3. **Geometry evaluation**
+
+
+4. **Geometric Morphometrics evaluation**
+
+
+
+
+---
+
+## Acknowledgements
+We are grateful for the voluntary collaboration of all participants. We also acknowledge EuroHPC JU for awarding the project ID EHPC-043 access to MareNostrum5 at BSC. This research was supported by AGAUR's Knowledge Industry Programme (2021 LLAV 00044), the Joan Oró grant from the DRU of the Generalitat de Catalunya (2024 FI-3 00160) and the European Social Fund, and by the Fundación Álvaro Entrecanales-Lejeune predoctoral grant.
+
+## Credits
+This project uses [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) landamrking model of [Ramus R. Paulsen](https://people.compute.dtu.dk/rapa/) and 3D facial models reconstruction methods  [HRN](https://github.com/youngLBW/HRN), [3DDFA_V3](https://github.com/wang-zidu/3DDFA-V3), and [Era3D](https://github.com/pengHTYX/Era3D).
