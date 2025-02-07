@@ -21,13 +21,16 @@ The evaluation code has been tested in Windows 10 without a GPU. It has been tes
 - pymeshlab
 - numpy
 - open3d
+- pandas
+- scipy
+- matplotlib
 
 ---
 
 
 ## Benchmark
 
-1. **Face acquistion and reconstruction**
+### Face acquistion and reconstruction
 
 This benchmark is designed for the comparison of 3D facial models. In the paper, high-quality reconstructions obtained via stereophotogrammetry were compared against low-cost reconstructions using structured light from mobile phones and 3D reconstruction methods from 2D images, such as [HRN](https://github.com/youngLBW/HRN), [3DDFA_V3](https://github.com/wang-zidu/3DDFA-V3), and [Era3D](https://github.com/pengHTYX/Era3D).
 
@@ -41,7 +44,7 @@ After aligning all 3D facial models, you can use the following script to extract
 >> python face_extraction.py
 ```
 
-2. **3D landmarking**
+### 3D landmarking
 
 Automatic registration of 3D anatomical facial coordinates is performed using the [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) method. The trained model, which is designed to detect 21 landmarks using 25 views and the depth channel, can be download from this [link]().
 
@@ -49,7 +52,7 @@ Automatic registration of 3D anatomical facial coordinates is performed using th
 
 Note: It is essential that the models are properly scaled and oriented for the method to function correctly. The path to the model must be included in the `config.json` file.
 
-3. **Geometry evaluation**
+### Geometry evaluation
 
 The geometric evaluation of the benchmark is based on two metrics, the point-to-point distance and the surface deviation between the 3D meshes.
 
@@ -63,9 +66,23 @@ For the analysis of the surface deviation, we can use tools such as [MeshLab](ht
 
 <img src="Images/SurfaceDeviation.png" alt="Overview" width="50"/>
 
-4. **Geometric Morphometrics evaluation**
+### Geometric Morphometrics evaluation
 
+For the evaluation based on GM, the 3D coordinates of the anatomical landmarks were used. This evaluation was based on the calculation of two morphometric variables --Centroid Size (CS) and Pairwise Procrustes Distances (PPD)- accompanied by a GPA and EDMA analysis for the global and local characterisation of facial morphology.
 
+For Centroid Size (CS) computation from the `.txt` landmarks files:
+
+```bash
+>> python centroid_size.py
+```
+
+For Pairwise Procrustes Distances (PPD) computation from the `.txt` landmarks files:
+
+```bash
+>> python pairwise_procrustes_distances.py
+```
+
+FALTA GPA Y EDMA!!!
 
 
 ---
