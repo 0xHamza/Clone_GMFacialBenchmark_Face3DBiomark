@@ -1,6 +1,6 @@
 # Geometric Morphometrics Benchmark for the Evaluation of Low-Cost 3D Facial Models
 
-<img src="Images/FiguraIntro.png" alt="Overview" width="200"/>
+<img src="Images/FiguraIntro.png" alt="Overview" width="50"/>
 
 ---
 
@@ -30,7 +30,7 @@ This benchmark is designed for the comparison of 3D facial models. In the paper,
 
 Once the 3D facial models are acquired or reconstructed, it is crucial to orient, scale, and align all models. Tools like [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/) can be used for this purpose. As a reference for scale and orientation, you can use the landmarks available in the `Data` folder.
 
-<img src="Images/Alignment.png" alt="Overview" width="200"/>
+<img src="Images/AlignmentML.png" alt="Overview" width="50"/>
 
 After aligning all 3D facial models, you can use the following script to extract cropped 3D facial models based on a sphere with a radius of **r = 100mm**, centered at the nose tip.
 
@@ -42,7 +42,7 @@ After aligning all 3D facial models, you can use the following script to extract
 
 Automatic registration of 3D anatomical facial coordinates is performed using the [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) method. The `Model` folder contains the trained landmarking model, which is designed to detect 21 landmarks using 25 views and the depth channel.
 
-<img src="Images/LandmarkDefinition.png" alt="Overview" width="200"/>
+<img src="Images/LandmarkDefinition.png" alt="Overview" width="50"/>
 
 Note: It is essential that the models are properly scaled and oriented for the method to function correctly. The path to the model must be included in the `config.json` file.
 
