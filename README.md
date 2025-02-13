@@ -1,6 +1,5 @@
 # A Geometric and Morphometric Methodology for Evaluating Low-Cost 3D Facial Acquisition and Reconstruction Techniques
-Álvaro Heredia-Lidón, Luis M. Echeverry-Quiceno, Alejandro Moñux-Bernal, Alejandro González, Neus Martínez-Abadías and Xavier Sevillano
-
+Álvaro Heredia-Lidón, Alejandro Moñux-Bernal, Alejandro González, Luis M. Echeverry-Quiceno, Mireia Andreu-Montoriol, Susanna Gallardo, Aroa Casado, María Esther Esteban, Neus Martínez-Abadías and Xavier Sevillano.
 ```
 
 ```
@@ -28,6 +27,7 @@ The evaluation code has been tested in Windows 10 without a GPU. It has been tes
 - matplotlib
 - scikit-learn
 
+For the geometrical evaluation, a 3D processing software like [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/) is needed.
 ---
 
 
@@ -61,13 +61,7 @@ Note: It is essential that the models are properly scaled and oriented for the m
 
 The geometric evaluation of the benchmark is based on two metrics, the point-to-point distance and the surface deviation between the 3D meshes.
 
-For the calculation of the point-to-point distances, we can use the following script adapting the paths of the folders.
-
-```bash
->> python point_point_distances.py
-```
-
-For the analysis of the surface deviation, we can use tools such as [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/)
+For this calculation we can use the built-in functions of [MeshLab](https://www.meshlab.net/) or [CloudCompare](https://www.danielgm.net/cc/) as C2C (cloud-to-cloud) or C2M (cloud-to-mesh) via the GUI or the API/Library.
 
 <img src="Images/SurfaceDeviation.png" alt="Overview" width="50"/>
 
@@ -103,7 +97,7 @@ For EDMA metrics, run this Matlab script:
 ---
 
 ## Acknowledgements
-We are grateful for the voluntary collaboration of all participants. We also acknowledge EuroHPC JU for awarding the project ID EHPC-043 access to MareNostrum5 at Barcelona Supercomputing Center. This research was supported by AGAUR's Knowledge Industry Programme (2021 LLAV 00044), the Joan Oró grant from the DRU of the Generalitat de Catalunya (2024 FI-3 00160) and the European Social Fund, and by the Fundación Álvaro Entrecanales-Lejeune predoctoral grant.
+We are grateful for the voluntary collaboration of all participants. This research was supported by AGAUR's Knowledge Industry Programme (2021 LLAV 00044), the Joan Oró grant from the DRU of the Generalitat de Catalunya (2024 FI-3 00160) and the European Social Fund, by the Fundación Álvaro Entrecanales-Lejeune predoctoral grant and by the Agencia Española de Investigación (PID2020-113609RB-C21/AEI/10.13039/501100011033, PID2023-147001OB-C22). We also acknowledge EuroHPC JU for awarding the project ID EHPC-043 access to MareNostrum5 at Barcelona Supercomputing Center and the Agència de Gestió d’Ajuts Universitaris i de Recerca (AGAUR) of the Generalitat de Catalunya (2021 SGR01396, 2021 SGR00706).
 
 ## Credits
 This project uses [MVCNN](https://github.com/RasmusRPaulsen/Deep-MVLM) landamrking model of [Ramus R. Paulsen](https://people.compute.dtu.dk/rapa/) and 3D facial models reconstruction methods  [HRN](https://github.com/youngLBW/HRN), [3DDFA_V3](https://github.com/wang-zidu/3DDFA-V3), and [Era3D](https://github.com/pengHTYX/Era3D).
